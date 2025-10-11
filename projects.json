@@ -1,0 +1,228 @@
+{
+  "projects": [
+    {
+      "id": "westvox",
+      "title": "West-Vox News Blog",
+      "description": "A powerful blog and news website offering a mix of local and international news, designed with modern UI and powered by React.",
+      "detailedDescription": "West-Vox is a comprehensive news platform that combines local and international news coverage with a modern, responsive design. Built with React and featuring real-time updates, the platform offers readers an engaging experience across all devices.",
+      "techStack": ["React", "JavaScript", "CSS3", "HTML5", "Netlify"],
+      "category": "Web Development",
+      "status": "live",
+      "featured": false,
+      "githubUrl": "https://github.com/AIchika/west-vox",
+      "liveUrl": "https://west-vox.netlify.app",
+      "thumbnail": "images/westvox-thumb.jpg",
+      "screenshots": ["images/westvox-1.jpg", "images/westvox-2.jpg"],
+      "codeSnippets": [
+        {
+          "title": "React Component Structure",
+          "language": "jsx",
+          "code": "import React, { useState, useEffect } from 'react';\nimport NewsCard from './NewsCard';\n\nconst NewsFeed = () => {\n  const [articles, setArticles] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    fetchLatestNews();\n  }, []);\n\n  const fetchLatestNews = async () => {\n    try {\n      const response = await fetch('/api/news');\n      const data = await response.json();\n      setArticles(data.articles);\n    } catch (error) {\n      console.error('Error fetching news:', error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  return (\n    <div className=\"news-feed\">\n      {loading ? (\n        <div className=\"loading-spinner\">Loading latest news...</div>\n      ) : (\n        articles.map(article => (\n          <NewsCard key={article.id} article={article} />\n        ))\n      )}\n    </div>\n  );\n};\n\nexport default NewsFeed;"
+        }
+      ]
+    },
+    {
+      "id": "flowgenuis",
+      "title": "FlowGenuis",
+      "description": "FlowGenuis is a smart business marketing mobile app that helps small businesses boost their visibility using AI tools, social analytics, and automation.",
+      "detailedDescription": "FlowGenuis revolutionizes small business marketing through intelligent automation and AI-powered insights. The app provides comprehensive social media analytics, automated content generation, and strategic marketing recommendations to help businesses grow their online presence.",
+      "techStack": ["React Native", "Expo", "JavaScript", "Firebase", "AI/ML APIs"],
+      "category": "Mobile Apps",
+      "status": "development",
+      "featured": false,
+      "githubUrl": "https://github.com/AIchika/flowgenuis",
+      "expoUrl": "https://snack.expo.dev/@aichika/flowgenuis",
+      "thumbnail": "images/flowgenuis-thumb.jpg",
+      "screenshots": ["images/flowgenuis-1.jpg", "images/flowgenuis-2.jpg"],
+      "codeSnippets": [
+        {
+          "title": "AI-Powered Analytics Component",
+          "language": "javascript",
+          "code": "import React, { useState, useEffect } from 'react';\nimport { View, Text, ScrollView } from 'react-native';\nimport { AnalyticsChart } from '../components';\n\nconst BusinessAnalytics = ({ businessId }) => {\n  const [analytics, setAnalytics] = useState(null);\n  const [insights, setInsights] = useState([]);\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    fetchAnalyticsData();\n  }, [businessId]);\n\n  const fetchAnalyticsData = async () => {\n    try {\n      const response = await fetch(`/api/analytics/${businessId}`);\n      const data = await response.json();\n      \n      setAnalytics(data.analytics);\n      \n      // Process AI insights\n      const aiInsights = await processAIInsights(data.rawData);\n      setInsights(aiInsights);\n      \n    } catch (error) {\n      console.error('Analytics fetch error:', error);\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  const processAIInsights = async (rawData) => {\n    // AI processing logic for marketing insights\n    return [\n      { type: 'engagement', trend: 'increasing', recommendation: 'Post more video content' },\n      { type: 'audience', insight: 'Peak activity at 2-4 PM', action: 'Schedule posts accordingly' }\n    ];\n  };\n\n  return (\n    <ScrollView style={styles.container}>\n      <Text style={styles.title}>Business Analytics</Text>\n      {analytics && <AnalyticsChart data={analytics} />}\n      \n      <View style={styles.insightsSection}>\n        <Text style={styles.sectionTitle}>AI Insights</Text>\n        {insights.map((insight, index) => (\n          <InsightCard key={index} insight={insight} />\n        ))}\n      </View>\n    </ScrollView>\n  );\n};\n\nexport default BusinessAnalytics;"
+        }
+      ]
+    },
+    {
+      "id": "vita",
+    "title": "VITA - Waste-Free Management",
+    "description": "VITA is a waste-free management app that helps you plan meals, reduce food waste, and get AI-powered recipe, cooking, and shopping assistance.",
+    "detailedDescription": "VITA is a waste-free management application focused on helping households plan meals, reduce food waste, and shop smarter. It features scheduling and meal planning tools, waste reduction tracking, and AI-powered assistants for recipes, cooking guidance, and shopping lists. The app provides personalized suggestions to use leftovers efficiently and minimizes waste through intelligent reminders and planning.",
+    "techStack": ["React Native", "Expo", "TypeScript", "Firebase"],
+    "category": "Mobile Apps",
+    "status": "In Progress",
+    "featured": true,
+    "githubUrl": "https://github.com/AIchika/vita-waste",
+    "expoUrl": "https://snack.expo.dev/@aichika/vita-waste",
+    "thumbnail": "images/vita-thumb.jpg",
+    "screenshots": ["images/vita-1.jpg", "images/vita-2.jpg"],
+      "codeSnippets": [
+        {
+          "title": "Waste Tracking Component",
+          "language": "javascript",
+          "code": "import React, { useState, useEffect } from 'react';\nimport { View, Text, TouchableOpacity, Alert } from 'react-native';\nimport { Camera } from 'expo-camera';\nimport * as tf from '@tensorflow/tfjs';\n\nconst WasteScanner = () => {\n  const [hasPermission, setHasPermission] = useState(null);\n  const [model, setModel] = useState(null);\n  const [scanning, setScanning] = useState(false);\n\n  useEffect(() => {\n    (async () => {\n      const { status } = await Camera.requestCameraPermissionsAsync();\n      setHasPermission(status === 'granted');\n      \n      // Load waste classification model\n      const wasteModel = await tf.loadLayersModel('/models/waste-classifier.json');\n      setModel(wasteModel);\n    })();\n  }, []);\n\n  const classifyWaste = async (imageUri) => {\n    if (!model) return;\n    \n    setScanning(true);\n    try {\n      // Preprocess image\n      const preprocessed = await preprocessImage(imageUri);\n      \n      // Make prediction\n      const predictions = await model.predict(preprocessed).data();\n      const wasteType = getWasteType(predictions);\n      \n      // Provide disposal recommendations\n      const recommendations = getDisposalRecommendations(wasteType);\n      \n      Alert.alert(\n        `Detected: ${wasteType}`,\n        `Recommendation: ${recommendations.method}\\n${recommendations.tips}`,\n        [{ text: 'Log Waste', onPress: () => logWasteItem(wasteType) }]\n      );\n      \n    } catch (error) {\n      console.error('Classification error:', error);\n      Alert.alert('Error', 'Failed to classify waste item');\n    } finally {\n      setScanning(false);\n    }\n  };\n\n  const getDisposalRecommendations = (wasteType) => {\n    const recommendations = {\n      'plastic': {\n        method: 'Recycle in plastic bin',\n        tips: 'Clean container before recycling. Check recycling number.'\n      },\n      'organic': {\n        method: 'Compost or organic waste bin',\n        tips: 'Great for composting! Reduces methane emissions.'\n      },\n      'electronic': {\n        method: 'Take to e-waste center',\n        tips: 'Contains valuable materials. Never throw in regular trash.'\n      }\n    };\n    \n    return recommendations[wasteType] || {\n      method: 'General waste bin',\n      tips: 'Consider if this item can be reused or repurposed.'\n    };\n  };\n\n  return (\n    <View style={styles.container}>\n      <Camera style={styles.camera} onBarCodeScanned={classifyWaste}>\n        <View style={styles.overlay}>\n          <Text style={styles.instructions}>\n            Point camera at waste item to classify\n          </Text>\n          {scanning && (\n            <Text style={styles.scanning}>Analyzing...</Text>\n          )}\n        </View>\n      </Camera>\n    </View>\n  );\n};\n\nexport default WasteScanner;"
+        }
+      ]
+    },
+    {
+      "id": "richclemon",
+      "title": "Richclemon School of Languages",
+      "description": "A comprehensive language learning platform built with modern web technologies, featuring interactive lessons and progress tracking.",
+      "detailedDescription": "Richclemon School of Languages is a full-featured educational platform that provides comprehensive language learning experiences. The platform includes interactive lessons, progress tracking, multimedia content, and personalized learning paths for students of all levels.",
+      "techStack": ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
+      "category": "Web Development",
+      "status": "live",
+      "featured": true,
+      "githubUrl": "https://github.com/AIchika/richclemon",
+      "liveUrl": "https://richclemon.com",
+      "thumbnail": "images/richclemon-thumb.jpg",
+      "screenshots": ["images/richclemon-1.jpg", "images/richclemon-2.jpg"]
+    },
+    {
+      "id": "wy-company",
+      "title": "株式会社W&Y",
+      "description": "A redesigned corporate website for an international affairs company, featuring modern design principles and improved user experience.",
+      "detailedDescription": "Complete redesign of a corporate website for 株式会社W&Y, an international affairs company. The project involved modernizing the existing WordPress site with improved design, better navigation, and enhanced user experience while maintaining professional corporate branding.",
+      "techStack": ["HTML5", "CSS3", "JavaScript", "WordPress", "PHP"],
+      "category": "Web Development",
+      "status": "live",
+      "featured": false,
+      "githubUrl": "https://github.com/AIchika/wy-company",
+      "liveUrl": "https://soft-brigadeiros-da29ea.netlify.app",
+      "thumbnail": "images/wy-thumb.jpg",
+      "screenshots": ["images/wy-1.jpg", "images/wy-2.jpg"]
+    },
+    {
+      "id": "avatar-ads",
+      "title": "Avatar/Ads Broadcasting",
+      "description": "Avatar News Broadcasting delivers interactive news with AI avatars, while Ads Together integrates personalized advertising seamlessly.",
+      "detailedDescription": "An innovative broadcasting platform that combines AI-powered avatars for news delivery with intelligent advertising integration. The system uses machine learning to create personalized content experiences and seamless ad integration.",
+      "techStack": ["AI/ML", "Computer Vision", "React", "Node.js", "WebRTC"],
+      "category": "Avatar",
+      "status": "development",
+      "featured": true,
+      "githubUrl": "https://github.com/AIchika/avatar-ads",
+      "videoDemo": "videos/video1.mp4",
+      "imageGallery": ["videos/video1.mp4", "videos/video2.mp4", "videos/video3.mp4"],
+      "thumbnail": "images/avatar-thumb.jpg",
+      "screenshots": ["images/avatar-1.jpg", "images/avatar-2.jpg"]
+    },
+    {
+      "id": "canva-designs",
+      "title": "Creative Design Portfolio",
+      "description": "A collection of uploaded images showcasing professional graphic designs. Manual image upload is required.",
+      "detailedDescription": "Professional graphic design portfolio displayed via a 3D/animated image slideshow within the application. External embeds have been removed; please add images by uploading them manually to the system.",
+      "techStack": ["Graphic Design", "Brand Identity", "Social Media"],
+      "category": "Image",
+      "status": "live",
+      "featured": false,
+      "imageGallery": ["images/design1.jpg", "images/design2.jpg", "images/design3.jpg", "images/design4.jpg"],
+      "thumbnail": "images/canva-thumb.jpg"
+    },
+    {
+      "id": "waste-free-ux",
+      "title": "Waste-Free Cooking App (UX/UI)",
+      "description": "The Waste-Free Cooking app empowers users to reduce food waste by tracking expiration dates, providing personalized storage tips, and offering recipe suggestions for leftover ingredients.",
+      "detailedDescription": "A comprehensive UX/UI design project for a sustainable cooking application. The design focuses on user-friendly interfaces for food inventory management, smart recipe recommendations, and waste reduction strategies. Features include expiration tracking, preservation tips, and community sharing.",
+      "techStack": ["Figma", "UI/UX Design", "Prototyping", "User Research"],
+      "category": "UI/UX Design",
+      "status": "design",
+      "featured": true,
+      "figmaUrl": "https://embed.figma.com/design/yDestRuvJZ4cU0n2SCMjq1/Waste-free-App?node-id=22-1168&embed-host=share",
+      "thumbnail": "images/wasteFree-thumb.jpg",
+      "screenshots": ["images/wasteFree-1.jpg", "images/wasteFree-2.jpg"]
+    },
+    {
+      "id": "uiux-drops",
+      "title": "Neumorphic Drop Cards UI",
+      "description": "Animated neumorphic drop cards with smooth entry transitions and responsive layout.",
+      "detailedDescription": "Two interactive neumorphic cards featuring soft shapes, glassy shine effects, and subtle animations. Each card has a custom color, text, and call-to-action. Fully responsive with fade-in animations for a premium UI feel.",
+      "techStack": ["HTML5", "CSS3"],
+      "category": "UI/UX Design",
+      "status": "live",
+      "featured": false,
+      "liveUrl": "",
+      "codeSnippets": [
+        {
+          "title": "HTML",
+          "language": "html",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Neumorphic Drop Cards</title>\n  <link rel=\"stylesheet\" href=\"drops.css\" />\n</head>\n<body>\n  <div class=\"container\">\n    <div class=\"drop\" style=\"--clr:#db4ef4;\">\n      <div class=\"content\">\n        <h2>01</h2>\n        <p>Hey why don't you check my project</p>\n        <a href=\"#\">Read More</a>\n      </div>\n    </div>\n    <div class=\"drop\" style=\"--clr:#3a9cf1;\">\n      <div class=\"content\">\n        <h2>02</h2>\n        <p>Upcoming projects will be added soon...</p>\n        <a href=\"#\">Read More</a>\n      </div>\n    </div>\n  </div>\n</body>\n</html>"
+        },
+        {
+          "title": "CSS",
+          "language": "css",
+          "code": "/* drops.css */\n* {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n  text-decoration: none;\n}\n\nbody {\n  min-height: 100vh;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  background-color: #e6e7e5;\n}\n\n.container {\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  margin: 20px 30px;\n}\n\n.container .drop {\n  width: 350px;\n  height: 350px;\n  position: relative;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  flex-wrap: wrap;\n  box-shadow:\n    inset 20px 20px 20px rgba(0, 0, 0, 0.05),\n    25px 35px 20px rgba(0, 0, 0, 0.05),\n    25px 20px 20px rgba(0, 0, 0, 0.05),\n    inset 25px 30px 30px rgba(255, 255, 255, 0.9);\n  animation: slide 3s linear;\n}\n\n@keyframes slide {\n  0% {\n    opacity: 0;\n  }\n  100% {\n    opacity: 1;\n  }\n}\n\n.container .drop:nth-child(1) {\n  border-radius: 67% 33% 28% 72% / 59% 52% 48% 41%;\n  margin: 20px 30px 30px 0;\n}\n\n.container .drop:nth-child(2) {\n  border-radius: 15% 85% 53% 47% / 55% 41% 59% 45%;\n}\n\n.container .drop::before {\n  content: '';\n  position: absolute;\n  width: 35px;\n  height: 35px;\n  background-color: #ffffffc8;\n  top: 50px;\n  left: 80px;\n  border-radius: 50%;\n  opacity: 0.8;\n}\n\n.container .drop::after {\n  content: '';\n  position: absolute;\n  width: 15px;\n  height: 15px;\n  background-color: #ffffffc8;\n  top: 90px;\n  left: 110px;\n  border-radius: 50%;\n  opacity: 0.8;\n}\n\n.container .drop .content {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  flex-direction: column;\n  padding: 40px 60px;\n  gap: 15px;\n}\n\n.container .drop .content h2 {\n  margin-bottom: 15px;\n  position: relative;\n  width: 60px;\n  height: 60px;\n  background-color: #fff;\n  border-radius: 50%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  font-size: 2em;\n  color: var(--clr);\n  box-shadow:\n    inset 2px 5px 10px rgba(0, 0, 0, 0.1),\n    inset -2px -5px 10px rgba(255, 255, 255, 1),\n    15px 15px 10px rgba(0, 0, 0, 0.05),\n    15px 10px 15px rgba(0, 0, 0, 0.25);\n}\n\n.container .drop .content a {\n  position: relative;\n  padding: 10px 20px;\n  background-color: var(--clr);\n  border-radius: 20px;\n  color: #fff;\n  text-shadow: 2px 5px 5px rgba(255, 255, 255, 0.5);\n  cursor: pointer;\n  transition: background-color 0.5s, color 0.5s;\n  box-shadow:\n    inset 2px 5px 10px rgba(0, 0, 0, 0.1),\n    inset -2px -5px 10px rgba(255, 255, 255, 0.1),\n    10px 10px 5px rgba(0, 0, 0, 0.05),\n    10px 10px 5px rgba(0, 0, 0, 0.25);\n}\n\n.container .drop .content a:hover {\n  background-color: #fff;\n  color: var(--clr);\n}\n\n@media only screen and (max-width: 800px) {\n  .container .drop {\n    width: 275px;\n    height: 275px;\n  }\n}\n\n@media only screen and (max-width: 600px) {\n  .container {\n    flex-direction: column;\n  }\n}"
+        }
+      ]
+    },
+    {
+      "id": "form-style",
+      "title": "Form Style (UI/UX)",
+      "description": "UI form styling demo separated into HTML, CSS, and JS for the editor.",
+      "detailedDescription": "A demonstration of form styling and animation using CSS and JavaScript with an animated bird canvas background for visual depth.",
+      "techStack": ["HTML", "CSS", "JavaScript"],
+      "category": "UI/UX Design",
+      "status": "Ready",
+      "featured": false,
+      "thumbnail": "images/uiux-form-style.jpg",
+      "screenshots": [],
+      "liveDemo": "projects/form-style/index.html",
+      "codeSnippets": [
+        {
+          "title": "HTML",
+          "language": "html",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Liquid Glass Form with Animated Bird</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <canvas id=\"birdCanvas\"></canvas>\n    \n    <div class=\"form-container\">\n        <form class=\"glass-form\" id=\"authForm\">\n            <div class=\"form-header\">\n                <h1 class=\"form-title\">Welcome Back</h1>\n                <p class=\"form-subtitle\">Sign in to your account to continue</p>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"email\">Email Address</label>\n                <input type=\"email\" id=\"email\" placeholder=\"Enter your email\" required>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"password\">Password</label>\n                <input type=\"password\" id=\"password\" placeholder=\"Enter your password\" required>\n            </div>\n            \n            <div class=\"form-group\">\n                <button type=\"submit\" class=\"submit-btn\">Sign In</button>\n            </div>\n            \n            <div class=\"form-footer\">\n                <p>Don't have an account? <a href=\"#\" id=\"toggleForm\">Sign Up</a></p>\n            </div>\n        </form>\n    </div>\n\n    <script src=\"script.js\"></script>\n</body>\n</html>"
+        },
+        {
+          "title": "CSS",
+          "language": "css",
+          "code": "* {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n}\n\nbody {\n    min-height: 100vh;\n    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n    background-size: 400% 400%;\n    animation: gradientShift 15s ease infinite;\n    overflow: hidden;\n    position: relative;\n    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n}\n\n@keyframes gradientShift {\n    0% { background-position: 0% 50%; }\n    50% { background-position: 100% 50%; }\n    100% { background-position: 0% 50%; }\n}\n\ncanvas#birdCanvas {\n    position: fixed;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    z-index: 1;\n    pointer-events: none;\n}\n\n.form-container {\n    position: relative;\n    z-index: 10;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    min-height: 100vh;\n    padding: 20px;\n}\n\n.glass-form {\n    background: rgba(255, 255, 255, 0.1);\n    backdrop-filter: blur(15px);\n    -webkit-backdrop-filter: blur(15px);\n    border: 1px solid rgba(255, 255, 255, 0.25);\n    border-radius: 25px;\n    padding: 40px;\n    width: 100%;\n    max-width: 450px;\n    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);\n    position: relative;\n    overflow: hidden;\n    animation: formFloat 3s ease-in-out infinite;\n}\n\n@keyframes formFloat {\n    0%, 100% { transform: translateY(0px); }\n    50% { transform: translateY(-10px); }\n}\n\n.glass-form::before {\n    content: '';\n    position: absolute;\n    top: -2px;\n    left: -2px;\n    right: -2px;\n    bottom: -2px;\n    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd);\n    background-size: 400% 400%;\n    animation: borderGradient 6s ease infinite;\n    z-index: -1;\n    border-radius: 27px;\n    opacity: 0;\n    transition: opacity 0.3s ease;\n}\n\n.glass-form:hover::before {\n    opacity: 1;\n}\n\n@keyframes borderGradient {\n    0% { background-position: 0% 50%; }\n    50% { background-position: 100% 50%; }\n    100% { background-position: 0% 50%; }\n}\n\n.form-header {\n    text-align: center;\n    margin-bottom: 30px;\n}\n\n.form-title {\n    color: white;\n    font-size: 2.2rem;\n    margin-bottom: 10px;\n    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);\n    opacity: 0;\n    transform: translateY(20px);\n    animation: slideIn 0.8s ease forwards;\n}\n\n.form-subtitle {\n    color: rgba(255, 255, 255, 0.85);\n    font-size: 1rem;\n    opacity: 0;\n    transform: translateY(20px);\n    animation: slideIn 0.8s ease 0.2s forwards;\n}\n\n@keyframes slideIn {\n    to {\n        opacity: 1;\n        transform: translateY(0);\n    }\n}\n\n.form-group {\n    margin-bottom: 20px;\n    opacity: 0;\n    transform: translateX(-30px);\n}\n\n.form-group:nth-child(1) { animation: fadeInLeft 0.6s ease 0.4s forwards; }\n.form-group:nth-child(2) { animation: fadeInLeft 0.6s ease 0.6s forwards; }\n.form-group:nth-child(3) { animation: fadeInLeft 0.6s ease 0.8s forwards; }\n.form-group:nth-child(4) { animation: fadeInLeft 0.6s ease 1.0s forwards; }\n\n@keyframes fadeInLeft {\n    to {\n        opacity: 1;\n        transform: translateX(0);\n    }\n}\n\nlabel {\n    display: block;\n    color: rgba(255, 255, 255, 0.9);\n    margin-bottom: 8px;\n    font-weight: 500;\n    font-size: 0.95rem;\n    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);\n}\n\ninput {\n    width: 100%;\n    padding: 14px;\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    border-radius: 12px;\n    background: rgba(255, 255, 255, 0.15);\n    color: white;\n    font-size: 1rem;\n    transition: all 0.3s ease;\n    backdrop-filter: blur(5px);\n}\n\ninput::placeholder {\n    color: rgba(255, 255, 255, 0.6);\n}\n\ninput:focus {\n    outline: none;\n    border-color: rgba(255, 255, 255, 0.6);\n    background: rgba(255, 255, 255, 0.2);\n    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);\n}\n\n.submit-btn {\n    width: 100%;\n    padding: 14px;\n    background: linear-gradient(45deg, #ff6b6b, #ee5a24);\n    color: white;\n    border: none;\n    border-radius: 12px;\n    font-size: 1.1rem;\n    font-weight: 600;\n    cursor: pointer;\n    transition: all 0.3s ease;\n    text-transform: uppercase;\n    letter-spacing: 1px;\n    opacity: 0;\n    transform: scale(0.9);\n    animation: pulseIn 0.6s ease 1.2s forwards;\n}\n\n@keyframes pulseIn {\n    to {\n        opacity: 1;\n        transform: scale(1);\n    }\n}\n\n.submit-btn:hover {\n    transform: translateY(-2px);\n    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);\n}\n\n.submit-btn:active {\n    transform: translateY(0);\n}\n\n.form-footer {\n    text-align: center;\n    margin-top: 20px;\n    color: rgba(255, 255, 255, 0.7);\n    font-size: 0.9rem;\n    opacity: 0;\n    animation: fadeIn 0.6s ease 1.4s forwards;\n}\n\n@keyframes fadeIn {\n    to {\n        opacity: 1;\n    }\n}\n\n.form-footer a {\n    color: #4ecdc4;\n    text-decoration: none;\n    font-weight: 600;\n    transition: color 0.3s ease;\n}\n\n.form-footer a:hover {\n    color: #ffeaa7;\n    text-decoration: underline;\n}\n\n/* Responsive Design */\n@media (max-width: 480px) {\n    .glass-form {\n        padding: 30px 20px;\n        margin: 0 10px;\n    }\n    \n    .form-title {\n        font-size: 1.8rem;\n    }\n    \n    input, .submit-btn {\n        padding: 12px;\n    }\n}"
+        },
+        {
+          "title": "JavaScript",
+          "language": "javascript",
+          "code": "// Bird Animation Class\nclass Bird {\n    constructor(canvas) {\n        this.canvas = canvas;\n        this.ctx = canvas.getContext('2d');\n        this.x = -50;\n        this.y = Math.random() * canvas.height * 0.6;\n        this.speed = 1 + Math.random() * 2;\n        this.size = 20 + Math.random() * 15;\n        this.wingFlap = 0;\n        this.direction = 1;\n        \n        // Randomly decide if bird flies left to right or right to left\n        if (Math.random() > 0.5) {\n            this.x = canvas.width + 50;\n            this.speed = -(1 + Math.random() * 2);\n            this.direction = -1;\n        }\n    }\n    \n    update() {\n        this.x += this.speed;\n        this.wingFlap += 0.2;\n        \n        // Reset bird position when it goes off screen\n        if (this.direction > 0 && this.x > this.canvas.width + 50) {\n            this.reset();\n        } else if (this.direction < 0 && this.x < -50) {\n            this.reset();\n        }\n    }\n    \n    reset() {\n        this.y = Math.random() * this.canvas.height * 0.6;\n        if (this.direction > 0) {\n            this.x = -50;\n            this.speed = 1 + Math.random() * 2;\n        } else {\n            this.x = this.canvas.width + 50;\n            this.speed = -(1 + Math.random() * 2);\n        }\n        this.size = 20 + Math.random() * 15;\n    }\n    \n    draw() {\n        const ctx = this.ctx;\n        ctx.save();\n        ctx.translate(this.x, this.y);\n        \n        // Bird body - FIXED: Use visible gold color instead of white\n        ctx.fillStyle = 'rgba(255, 215, 0, 0.95)';\n        ctx.beginPath();\n        ctx.ellipse(0, 0, this.size * 0.6, this.size * 0.4, 0, 0, Math.PI * 2);\n        ctx.fill();\n        \n        // Bird wings (flapping animation)\n        const wingOffset = Math.sin(this.wingFlap) * 5;\n        ctx.fillStyle = 'rgba(255, 180, 0, 0.95)';\n        ctx.beginPath();\n        ctx.ellipse(-this.size * 0.3, -wingOffset, this.size * 0.4, this.size * 0.3, 0, 0, Math.PI * 2);\n        ctx.fill();\n        ctx.beginPath();\n        ctx.ellipse(this.size * 0.3, -wingOffset, this.size * 0.4, this.size * 0.3, 0, 0, Math.PI * 2);\n        ctx.fill();\n        \n        // Bird head\n        ctx.fillStyle = 'rgba(255, 230, 100, 0.95)';\n        ctx.beginPath();\n        ctx.arc(this.size * 0.4, -this.size * 0.1, this.size * 0.25, 0, Math.PI * 2);\n        ctx.fill();\n        \n        // Bird eye\n        ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';\n        ctx.beginPath();\n        ctx.arc(this.size * 0.5, -this.size * 0.15, this.size * 0.08, 0, Math.PI * 2);\n        ctx.fill();\n        \n        // Bird beak\n        ctx.fillStyle = 'rgba(255, 140, 0, 0.9)';\n        ctx.beginPath();\n        ctx.moveTo(this.size * 0.65, -this.size * 0.1);\n        ctx.lineTo(this.size * 0.8, -this.size * 0.05);\n        ctx.lineTo(this.size * 0.65, 0);\n        ctx.closePath();\n        ctx.fill();\n        \n        ctx.restore();\n    }\n}\n\n// Initialize canvas and birds\nconst canvas = document.getElementById('birdCanvas');\nconst ctx = canvas.getContext('2d');\nlet birds = [];\nconst birdCount = 3;\n\nfunction resizeCanvas() {\n    canvas.width = window.innerWidth;\n    canvas.height = window.innerHeight;\n}\n\nwindow.addEventListener('resize', resizeCanvas);\nresizeCanvas();\n\n// Create birds\nfunction initBirds() {\n    birds = [];\n    for (let i = 0; i < birdCount; i++) {\n        // Add delay between bird creation for staggered appearance\n        setTimeout(() => {\n            birds.push(new Bird(canvas));\n        }, i * 2000);\n    }\n}\n\n// Animation loop\nfunction animate() {\n    ctx.clearRect(0, 0, canvas.width, canvas.height);\n    \n    // Draw subtle floating particles in background\n    ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';\n    for (let i = 0; i < 20; i++) {\n        const x = (Math.sin(Date.now() * 0.001 + i) * canvas.width * 0.1) + (canvas.width * 0.5);\n        const y = (Math.cos(Date.now() * 0.0015 + i) * canvas.height * 0.1) + (canvas.height * 0.3);\n        const size = 2 + Math.sin(Date.now() * 0.002 + i) * 2;\n        ctx.beginPath();\n        ctx.arc(x, y, size, 0, Math.PI * 2);\n        ctx.fill();\n    }\n    \n    // Update and draw birds\n    birds.forEach(bird => {\n        bird.update();\n        bird.draw();\n    });\n    \n    requestAnimationFrame(animate);\n}\n\n// Form toggle functionality\nconst toggleForm = document.getElementById('toggleForm');\nconst formTitle = document.querySelector('.form-title');\nconst formSubtitle = document.querySelector('.form-subtitle');\nconst submitBtn = document.querySelector('.submit-btn');\n\ntoggleForm.addEventListener('click', (e) => {\n    e.preventDefault();\n    \n    if (formTitle.textContent === 'Welcome Back') {\n        // Switch to Sign Up\n        formTitle.textContent = 'Create Account';\n        formSubtitle.textContent = 'Sign up to get started';\n        submitBtn.textContent = 'Sign Up';\n        toggleForm.textContent = 'Sign In';\n    } else {\n        // Switch to Sign In\n        formTitle.textContent = 'Welcome Back';\n        formSubtitle.textContent = 'Sign in to your account to continue';\n        submitBtn.textContent = 'Sign In';\n        toggleForm.textContent = 'Sign Up';\n    }\n});\n\n// Form submission\nconst authForm = document.getElementById('authForm');\nauthForm.addEventListener('submit', (e) => {\n    e.preventDefault();\n    // In a real application, you would handle form submission here\n    alert('Form submitted! (This is a demo)');\n});\n\n// Initialize everything\ninitBirds();\nanimate();\n\n// Add subtle hover effect to form\nconst glassForm = document.querySelector('.glass-form');\nglassForm.addEventListener('mouseenter', () => {\n    glassForm.style.transform = 'translateY(-5px) scale(1.02)';\n});\n\nglassForm.addEventListener('mouseleave', () => {\n    glassForm.style.transform = 'translateY(0) scale(1)';\n});"
+        }
+      ]
+    }
+,
+
+ {
+      "id": "liquid_glass_effect",
+      "title": "Liquid Glass Background Effects",
+      "description": "Animated liquid glass background with waves, particles, gradient shifts, and interactive cursor glow.",
+      "detailedDescription": "Full demo split into HTML, CSS, and JavaScript snippets for the project editor. Includes animated gradient, canvas particles, SVG waves, and cursor glow.",
+      "techStack": ["HTML", "CSS", "JavaScript"],
+      "category": "UI/UX Design",
+      "status": "Ready",
+      "featured": false,
+      "thumbnail": "images/liquid-glass.jpg",
+      "screenshots": [],
+      "codeSnippets": [
+        {
+          "title": "HTML",
+          "language": "html",
+          "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>Liquid Glass Background Effects</title>\n  <link rel=\"stylesheet\" href=\"liquid-glass.css\">\n</head>\n<body>\n  <canvas id=\"particles\"></canvas>\n\n  <div class=\"wave-container\">\n    <div class=\"wave\"></div>\n    <div class=\"wave\"></div>\n    <div class=\"wave\"></div>\n  </div>\n\n  <div class=\"cursor-glow\" id=\"cursorGlow\"></div>\n\n  <div class=\"container\">\n    <div class=\"glass-card\">\n      <h1>Liquid Glass Effects</h1>\n      <p>Experience the animated gradients, floating particles, liquid waves, and interactive cursor glow with modern glassmorphism design.</p>\n      <div class=\"btn-container\">\n        <button class=\"btn\" id=\"downloadHtml\">Download HTML</button>\n        <button class=\"btn\" id=\"downloadJson\">Download as JSON</button>\n      </div>\n    </div>\n  </div>\n\n  <script src=\"liquid-glass.js\"></script>\n</body>\n</html>"
+        },
+        {
+          "title": "CSS",
+          "language": "css",
+          "code": "/* liquid-glass.css */\n* {\n  margin: 0;\n  padding: 0;\n  box-sizing: border-box;\n}\n\nbody {\n  min-height: 100vh;\n  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);\n  background-size: 400% 400%;\n  animation: gradientShift 15s ease infinite;\n  overflow: hidden;\n  position: relative;\n  font-family: 'Arial', sans-serif;\n}\n\n@keyframes gradientShift {\n  0% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n  100% { background-position: 0% 50%; }\n}\n\n.container {\n  position: relative;\n  z-index: 10;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 100vh;\n  padding: 20px;\n}\n\n.glass-card {\n  background: rgba(255, 255, 255, 0.15);\n  backdrop-filter: blur(12px);\n  -webkit-backdrop-filter: blur(12px);\n  border: 1px solid rgba(255, 255, 255, 0.2);\n  border-radius: 20px;\n  padding: 40px;\n  text-align: center;\n  max-width: 500px;\n  width: 100%;\n  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);\n  position: relative;\n  overflow: hidden;\n}\n\n.glass-card::before {\n  content: '';\n  position: absolute;\n  top: -2px;\n  left: -2px;\n  right: -2px;\n  bottom: -2px;\n  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ffeaa7, #dda0dd);\n  background-size: 400% 400%;\n  animation: borderGradient 8s ease infinite;\n  z-index: -1;\n  border-radius: 22px;\n  opacity: 0;\n  transition: opacity 0.3s ease;\n}\n\n.glass-card:hover::before {\n  opacity: 1;\n}\n\nh1 {\n  color: white;\n  font-size: 2.5rem;\n  margin-bottom: 20px;\n  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);\n}\n\np {\n  color: rgba(255, 255, 255, 0.9);\n  font-size: 1.1rem;\n  line-height: 1.6;\n  margin-bottom: 30px;\n}\n\n.btn {\n  background: rgba(255, 255, 255, 0.2);\n  color: white;\n  border: none;\n  padding: 12px 30px;\n  border-radius: 50px;\n  font-size: 1rem;\n  cursor: pointer;\n  transition: all 0.3s ease;\n  backdrop-filter: blur(10px);\n  -webkit-backdrop-filter: blur(10px);\n  border: 1px solid rgba(255, 255, 255, 0.3);\n  margin: 10px;\n}\n\n.btn:hover {\n  background: rgba(255, 255, 255, 0.3);\n  transform: translateY(-2px);\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);\n}\n\ncanvas {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  z-index: 1;\n}\n\n.wave-container {\n  position: fixed;\n  bottom: 0;\n  left: 0;\n  width: 100%;\n  height: 200px;\n  z-index: 2;\n  overflow: hidden;\n}\n\n.wave {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  width: 200%;\n  height: 100%;\n  background: url(\"data:image/svg+xml;utf8,<svg viewBox=\\\"0 0 1200 120\\\" xmlns=\\\"http://www.w3.org/2000/svg\\\" fill=\\\"rgba(255,255,255,0.1)\\\"><path d=\\\"M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z\\\" opacity=\\\".25\\\"/><path d=\\\"M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z\\\" opacity=\\\".5\\\"/><path d=\\\"M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z\\\"/></svg>\");\n  background-size: 50% 100px;\n  animation: wave 12s linear infinite;\n}\n\n.wave:nth-child(2) {\n  background-size: 50% 120px;\n  animation: wave 18s linear infinite reverse;\n  opacity: 0.7;\n}\n\n.wave:nth-child(3) {\n  background-size: 50% 140px;\n  animation: wave 24s linear infinite;\n  opacity: 0.5;\n}\n\n@keyframes wave {\n  0% { transform: translateX(0); }\n  100% { transform: translateX(-50%); }\n}\n\n.cursor-glow {\n  position: fixed;\n  width: 200px;\n  height: 200px;\n  border-radius: 50%;\n  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);\n  pointer-events: none;\n  z-index: 9999;\n  transform: translate(-50%, -50%);\n  mix-blend-mode: overlay;\n}"
+        },
+        {
+          "title": "JavaScript",
+          "language": "javascript",
+          "code": "/* liquid-glass.js */\nconst canvas = document.getElementById('particles');\nconst ctx = canvas.getContext('2d');\nlet particles = [];\nconst particleCount = 100;\n\nfunction resizeCanvas() {\n  canvas.width = window.innerWidth;\n  canvas.height = window.innerHeight;\n}\nwindow.addEventListener('resize', resizeCanvas);\nresizeCanvas();\n\nclass Particle {\n  constructor() {\n    this.x = Math.random() * canvas.width;\n    this.y = Math.random() * canvas.height;\n    this.size = Math.random() * 3 + 1;\n    this.speedX = Math.random() * 1 - 0.5;\n    this.speedY = Math.random() * 1 - 0.5;\n    this.color = `rgba(255, 255, 255, ${Math.random() * 0.3 + 0.1})`;\n  }\n\n  update() {\n    this.x += this.speedX;\n    this.y += this.speedY;\n    if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;\n    if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;\n  }\n\n  draw() {\n    ctx.fillStyle = this.color;\n    ctx.beginPath();\n    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);\n    ctx.fill();\n  }\n}\n\nfunction initParticles() {\n  particles = [];\n  for (let i = 0; i < particleCount; i++) {\n    particles.push(new Particle());\n  }\n}\n\nfunction animateParticles() {\n  ctx.clearRect(0, 0, canvas.width, canvas.height);\n  for (let i = 0; i < particles.length; i++) {\n    particles[i].update();\n    particles[i].draw();\n  }\n  requestAnimationFrame(animateParticles);\n}\n\nconst cursorGlow = document.getElementById('cursorGlow');\ndocument.addEventListener('mousemove', e => {\n  cursorGlow.style.left = e.clientX + 'px';\n  cursorGlow.style.top = e.clientY + 'px';\n});\n\ninitParticles();\nanimateParticles();\n\nconst glassCard = document.querySelector('.glass-card');\nglassCard.addEventListener('mousemove', e => {\n  const rect = glassCard.getBoundingClientRect();\n  const x = e.clientX - rect.left;\n  const y = e.clientY - rect.top;\n  glassCard.style.setProperty('--mouse-x', `${x}px`);\n  glassCard.style.setProperty('--mouse-y', `${y}px});\n});"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    "All",
+    "Web Development",
+    "Mobile Apps",
+    "AI/ML",
+    "UI/UX Design",
+    "Image",
+    "Avatar"
+  ]
+}

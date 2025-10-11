@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chikaife's Portfolio - AI Developer Dashboard</title>
+    <meta name="description" content="Chikaife's professional developer portfolio featuring AI, mobile apps, and web development projects with interactive previews and code examples.">
+    <meta name="keywords" content="developer, portfolio, AI, machine learning, React, React Native, Expo, web development, mobile apps">
+    <meta name="author" content="Chikaife">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Chikaife's Developer Portfolio">
+    <meta property="og:description" content="Professional developer portfolio showcasing AI, mobile, and web development projects">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aichika.github.io">
+    <meta property="og:image" content="https://aichika.github.io/images/portfolio-preview.jpg">
+    <meta property="og:site_name" content="Chikaife's Portfolio">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@west__nation">
+    <meta name="twitter:title" content="Chikaife's Developer Portfolio">
+    <meta name="twitter:description" content="Professional developer portfolio showcasing AI, mobile, and web development projects">
+    <meta name="twitter:image" content="https://aichika.github.io/images/portfolio-preview.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://aichika.github.io/">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Chikaife",
+        "jobTitle": "Full-Stack Developer",
+        "description": "Passionate tech enthusiast, developer, and creative thinker specializing in AI, mobile apps, and web development",
+        "url": "https://aichika.github.io",
+        "sameAs": [
+            "https://github.com/AIchika",
+            "https://linkedin.com/in/chikaife-chioke-36224725b",
+            "https://x.com/west__nation"
+        ],
+        "knowsAbout": [
+            "JavaScript",
+            "React",
+            "React Native",
+            "AI/ML",
+            "Mobile Development",
+            "Web Development",
+            "UI/UX Design"
+        ]
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+
+<body>
+<header class="header animated-border">
+    <div class="header-content">
+        <h1 class="title" style="color: aqua;">Chikaife</h1>
+        <p class="subtitle">
+            <span class="typing-text"></span>
+        </p>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="nav">
+        <ul>
+            <li><a href="#about-section" data-translate="nav.about">About Me</a></li>
+            <li><a href="#project-container" data-translate="nav.projects">Projects</a></li>
+            <li><a href="#contact-container" data-translate="nav.contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Language Selector (Desktop) -->
+    <div class="language-selector">
+        <button class="language-btn" onclick="toggleLanguageDropdown()" aria-label="Select Language">
+            <span class="flag" id="current-flag">🇺🇸</span>
+            <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="language-dropdown" id="language-dropdown">
+            <div class="language-option" onclick="changeLanguage('en')">
+                <span class="flag">🇺🇸</span>
+                <span class="lang-name">English</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('es')">
+                <span class="flag">🇪🇸</span>
+                <span class="lang-name">Español</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('ja')">
+                <span class="flag">🇯🇵</span>
+                <span class="lang-name">日本語</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('zh')">
+                <span class="flag">🇨🇳</span>
+                <span class="lang-name">中文</span>
+            </div>
+            <div class="language-option" onclick="changeLanguage('fr')">
+                <span class="flag">🇫🇷</span>
+                <span class="lang-name">Français</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hamburger Button (Mobile) -->
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#about-section" data-translate="nav.about" onclick="closeMobileMenu()">About Me</a>
+        <a href="#project-container" data-translate="nav.projects" onclick="closeMobileMenu()">Projects</a>
+        <a href="#contact-container" data-translate="nav.contact" onclick="closeMobileMenu()">Contact</a>
+        <div class="mobile-language">
+            <select id="mobileLangSelect" onchange="changeLanguage(this.value)" aria-label="Select language"
+                style="width:100%; padding:10px; margin-top:15px; background:#222; color:white; border:none; border-radius:4px;">
+                <option value="en">🇺🇸 English</option>
+                <option value="es">🇪🇸 Español</option>
+                <option value="ja">🇯🇵 日本語</option>
+                <option value="zh">🇨🇳 中文</option>
+                <option value="fr">🇫🇷 Français</option>
+            </select>
+        </div>
+    </div>
+</header>
+    <main>
+    <section id="about-section" class="about-section animated-border">
+        <!-- Video Frame -->
+        <div class="image">
+            <img src="images/home.svg" alt="SVG Image">
+        </div>
+    
+        <!-- About Content -->
+        <div class="about-content">
+            <h1 data-translate="about.title">About Me</h1>
+                    <p class="about-text" data-translate="about.intro">
+                        Hello, I'm <strong style="color: aqua;">Chikaife</strong>, a passionate tech enthusiast, developer, and creative thinker.
+                        With a knack for solving complex problems, I specialize in designing and building innovative applications,
+                        including social platforms.
+                    </p>
+                    <p class="about-text" data-translate="about.description">
+                        I'm dedicated to crafting user-centric solutions that combine advanced technology with seamless functionality.
+                        My journey in tech is driven by a deep interest in learning, a commitment to excellence, and a desire to make a
+                        meaningful impact through my projects.
+                    </p>
+        </div>
+        <div>
+            <div class="about-grid">
+                <div class="about-item">
+                    <h2 data-translate="about.approach_title">Approach and Philosophy</h2>
+                    <p data-translate="about.approach_text">I prioritize user experience, team work and quality, always striving to create solutions that are both efficient and
+                        impactful.</p>
+                </div>
+                <div class="about-item">
+                    <h2 data-translate="about.aspirations_title">Aspirations</h2>
+                    <p data-translate="about.aspirations_text">I aspire to become a full-stack engineer and am currently learning Python to build a strong backend foundation for developing
+                    innovative solutions and staying ahead of the curve in the tech industry.</p>
+                </div>
+                <div class="about-item">
+                    <h2 data-translate="about.personal_title">Personal Touch</h2>
+                    <p data-translate="about.personal_text">When I'm not coding, I enjoy exploring the latest tech trends, learning about endangered languages, and
+                        brainstorming creative ideas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="skills-container animated-border">
+        <div class="background-text" data-translate="skills.title">Skill Experiences</div>
+        <div class="skills-wrapper">
+            <!-- First set of skills -->
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                    alt="JavaScript">
+                <span>JavaScript</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                <span>HTML</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                <span>CSS</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                <span>React</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="Excel">
+                <span>Excel</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter">
+                <span>Flutter</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-word-2019.png" alt="Word">
+                <span>Word</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+                <span>GitHub</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-powerpoint-2019.png" alt="PowerPoint">
+                <span>PowerPoint</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/figma.png" alt="Figma">
+                <span>Figma</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/autocad.png" alt="AutoCAD">
+                <span>AutoCAD</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/chatgpt.png" alt="ChatGPT">
+                <span>ChatGPT</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/visual-studio-code-2019.png" alt="VSCode">
+                <span>VSCode</span>
+            </div>
+            
+            <!-- Duplicate set for seamless loop -->
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                    alt="JavaScript">
+                <span>JavaScript</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                <span>HTML</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                <span>CSS</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                <span>React</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-excel-2019.png" alt="Excel">
+                <span>Excel</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="Flutter">
+                <span>Flutter</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-word-2019.png" alt="Word">
+                <span>Word</span>
+            </div>
+            <div class="skill">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub">
+                <span>GitHub</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/microsoft-powerpoint-2019.png" alt="PowerPoint">
+                <span>PowerPoint</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/figma.png" alt="Figma">
+                <span>Figma</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/autocad.png" alt="AutoCAD">
+                <span>AutoCAD</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/chatgpt.png" alt="ChatGPT">
+                <span>ChatGPT</span>
+            </div>
+            <div class="skill">
+                <img src="https://img.icons8.com/color/48/visual-studio-code-2019.png" alt="VSCode">
+                <span>VSCode</span>
+            </div>
+        </div>
+    </section>
+    <section id="project-container" class="project-container animated-border">
+        <div class="dashboard-header">
+            <h2 data-translate="projects.title">Project Dashboard</h2>
+            <div class="dashboard-controls">
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="All" data-translate="projects.all">All Projects</button>
+                    <button class="filter-btn" data-category="Web Development" data-translate="projects.web">Web Development</button>
+                    <button class="filter-btn" data-category="Mobile Apps" data-translate="projects.mobile">Mobile Apps</button>
+                    <button class="filter-btn" data-category="AI/ML" data-translate="projects.ai">AI/ML</button>
+                    <button class="filter-btn" data-category="UI/UX Design" data-translate="projects.uiux">UI/UX</button>
+                    <button class="filter-btn" data-category="Image" data-translate="projects.image">Image</button>
+                    <button class="filter-btn" data-category="Avatar" data-translate="projects.avatar">Avatar</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="projects-grid" id="projects-grid">
+            <!-- Projects will be dynamically loaded here -->
+        </div>
+    </section>
+    
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="project-info">
+                    <div class="project-details">
+                        <p id="modal-description"></p>
+                        <div class="tech-stack" id="modal-tech-stack"></div>
+                        <div class="project-links" id="modal-links"></div>
+                    </div>
+                    <div class="project-workspace">
+                        <div class="project-preview" id="modal-preview">
+                            <!-- Live preview or screenshots -->
+                        </div>
+                        <div class="code-snippets" id="modal-code-snippets">
+                            <!-- Code snippets will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section id="contact-container" class="contact-container animated-border">
+    <div class="contact-info">
+        <h2 data-translate="contact.title">Contact Information</h2>
+        <p><strong data-translate="contact.address">Address:</strong> <span>〒 943-0831</span>  新潟県上越市中町３町６番２号インペリアルハイツ405</p>
+        <p><strong data-translate="contact.phone">Phone:</strong> +81 80-9071-0142</p>
+        <p><strong data-translate="contact.email">Email:</strong> chikafrancis.jp@gmail.com</p>
+        <div class="buttons">
+            <a href="file/履歴書Oct - Google Sheets.pdf" class="btn" data-translate="contact.download_cv">Download CV</a>
+            <a href="file/ 職務経歴書oct.edited.pdf チカイフェ）.pdf" class="btn" data-translate="contact.work_history">Work History</a>
+        </div>
+    </div>
+
+    <div class="contact-form">
+        <h2 data-translate="contact.form_title">Your mail will be Acknowledged</h2>
+        <form action="send_mail.php" method="POST">
+            <!-- Full Name and Email in one row -->
+            <div class="form-row">
+                <input type="text" id="full-name" name="full-name" data-translate-placeholder="contact.full_name" placeholder="Full Name" required>
+                <input type="email" id="email" name="email" placeholder="Email" required>
+            </div>
+
+            <!-- Phone and Company Name -->
+            <div class="form-row">
+                <input type="tel" id="phone" name="phone" data-translate-placeholder="contact.phone" placeholder="Phone">
+                <input type="text" id="company-name" name="company-name" data-translate-placeholder="contact.company_name" placeholder="Company Name">
+            </div>
+
+            <!-- Date -->
+            <div class="form-row">
+                <input type="text" id="job-title" name="job-title" data-translate-placeholder="contact.job_title" placeholder="Job Title">
+                <input type="date" id="date" name="date" title="Select Date" aria-label="Select date">
+            </div>
+
+            <!-- Message Field -->
+            <textarea id="message" name="message" rows="4" data-translate-placeholder="contact.message" placeholder="Message" required></textarea>
+
+            <!-- Submit Button -->
+            <button type="submit" class="send-btn" data-translate="contact.send">Send</button>
+        </form>
+    </div>
+    <!-- Pop-Up Bubble -->
+    <div id="popup" class="popup">
+        <p>Thank you! Your message has been sent successfully.</p>
+    </div>
+    </section>
+    </main>
+    <footer class="footer animated-border">
+        <div class="partner-message" data-translate="footer.partner">
+            Partner with me for your next Big project!
+        </div>
+        
+        <!-- Social Links -->
+        <div class="social-links">
+            <a href="https://github.com/AIchika" target="_blank" rel="noopener noreferrer" class="social-icon github" aria-label="GitHub Profile">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="http://linkedin.com/in/chikaife-chioke-36224725b" target="_blank" rel="noopener noreferrer" class="social-icon linkedin" aria-label="LinkedIn Profile">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/west__nation?igsh=MWhpb2Vlc3hneXB5cg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-icon instagram" aria-label="Instagram Profile">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://x.com/west__nation?s=21&t=LSEXgBbDq1gGjj064QVQPg" target="_blank" rel="noopener noreferrer" class="social-icon x" aria-label="X (Twitter) Profile">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2022 - 2025 <span data-translate="footer.copyright">All Rights Reserved</span> | <b class="me">Chikaife</b>
+        </div>
+    </footer> 
+    <script src="main.js"></script>
+  <script>
+    (function () { if (!window.chatbase || window.chatbase("getState") !== "initialized") { window.chatbase = (...arguments) => { if (!window.chatbase.q) { window.chatbase.q = [] } window.chatbase.q.push(arguments) }; window.chatbase = new Proxy(window.chatbase, { get(target, prop) { if (prop === "q") { return target.q } return (...args) => target(prop, ...args) } }) } const onLoad = function () { const script = document.createElement("script"); script.src = "https://www.chatbase.co/embed.min.js"; script.id = "jU-6NFDRFxGDY0iWH8_dq"; script.domain = "www.chatbase.co"; document.body.appendChild(script) }; if (document.readyState === "complete") { onLoad() } else { window.addEventListener("load", onLoad) } })();
+</script>
+</body>
+
+</html>
