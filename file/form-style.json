@@ -1,0 +1,5 @@
+{
+  "filename": "form-style.json",
+  "description": "CSS animation forming a Japanese flag from various shapes",
+  "content": "\nbody {\n  margin: 0;\n  height: 100vh;\n  background: white;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.flag-container {\n  width: 320px;\n  height: 200px;\n  position: relative;\n  background: white;\n  overflow: hidden;\n}\n.shape {\n  width: 120px;\n  height: 120px;\n  background: #d60000;\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%) scale(0) rotate(0deg);\n  animation: shapeForm 3s ease-in-out forwards;\n  border-radius: 50%;\n}\n\n@keyframes shapeForm {\n  0% {\n    transform: translate(-50%, -50%) scale(0.2) rotate(45deg);\n    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);\n  }\n  50% {\n    transform: translate(-50%, -50%) scale(1.1) rotate(360deg);\n    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);\n  }\n  100% {\n    transform: translate(-50%, -50%) scale(1) rotate(720deg);\n    clip-path: circle(50% at 50% 50%);\n  }\n}\n"
+}

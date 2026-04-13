@@ -1,13 +1,72 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');/* Single layout for categories without editor *//* Category-specific preview sizing */
+/* Mobile device frame styling */
+.workspace-preview.mobile {
+  position: relative;
+  border-radius: 50px;
+  border: 12px solid #0f0f1e;
+  max-width: 400px;
+  margin: 0 auto;
+  overflow: hidden;
+  box-shadow: 
+    0 0 40px rgba(72, 226, 231, 0.3),
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: #0f0f1e;
+  animation: phoneBorderGlow 3s ease-in-out infinite;
+}
+
+@keyframes phoneBorderGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 40px rgba(72, 226, 231, 0.3),
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  50% {
+    box-shadow: 
+      0 0 60px rgba(72, 226, 231, 0.5),
+      0 20px 60px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+.workspace-preview.mobile .preview-body {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(72, 226, 231, 0.2);
+}
+
 .workspace-preview.mobile .preview-body iframe {
-  aspect-ratio: 5 / 9; /* tall phone-like */
+  aspect-ratio: 9 / 20; /* proper phone screen ratio */
   width: 100%;
   height: auto;
-  min-height: 600px;
+  min-height: 640px;
+  display: block;
+  border-radius: 25px;
 }
+
+.workspace-preview.mobile::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 25px;
+  background: #0f0f1e;
+  border-radius: 0 0 20px 20px;
+  z-index: 10;
+}
+
 .workspace-preview.web .preview-body iframe {
   width: 100%;
-  height: 600px;
+  height: 620px;
+}
+
+.workspace-preview.web {
+  max-width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 .project-workspace.single-layout {
   grid-template-columns: 1fr; /* only preview visible */
@@ -171,32 +230,25 @@
   overflow: hidden;
 }
 .workspace-preview .preview-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
-  background: rgba(0,0,0,0.05);
+  display: none;
 }
 .workspace-preview .color-chip {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(0,0,0,0.1);
-  box-shadow: inset 0 0 3px rgba(0,0,0,0.1);
+  display: none;
 }
 .workspace-preview .color-text {
-  color: #333;
-  font-size: 0.85rem;
-  margin-left: 6px;
+  display: none;
 }
 
-.workspace-preview .preview-body { flex: 1; }
+.workspace-preview .preview-body { 
+  flex: 1; 
+  width: 100%;
+}
 .workspace-preview .preview-body iframe {
   width: 100%;
   height: auto;
   border: none;
   background: #e8e8e8;
+  display: block;
 }
 
 /* Keep iframe rule for non-UX previews too */
@@ -709,10 +761,80 @@ body {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleInCenter {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes modalFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9) translateY(30px);
     }
 }
 
@@ -1178,7 +1300,7 @@ body {
     border: 2px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
     padding: 1.5rem;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -1189,6 +1311,7 @@ body {
             inset 0 0 5px rgba(255, 255, 255, 0.274),
             0 5px 5px rgba(0, 0, 0, 0.164);
         background-color: #0b121b;
+    animation: scaleInCenter 0.5s ease;
 }
 
 .project-card::before {
@@ -1204,9 +1327,10 @@ body {
 }
 
 .project-card:hover {
-    transform: translateY(-10px);
-    border-color: rgba(72, 226, 231, 0.5);
-    box-shadow: 0 20px 40px rgba(72, 226, 231, 0.2);
+    transform: translateY(-12px) scale(1.02);
+    border-color: rgba(72, 226, 231, 0.6);
+    box-shadow: 0 25px 50px rgba(72, 226, 231, 0.25), 
+                inset 0 0 20px rgba(72, 226, 231, 0.05);
 }
 
 .project-card:hover::before {
@@ -1813,6 +1937,11 @@ iframe {
     background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.closing {
+    animation: fadeIn 0.3s ease reverse;
 }
 
 .modal-content {
@@ -1830,6 +1959,11 @@ iframe {
             inset 0 0 5px rgba(255, 255, 255, 0.274),
             0 5px 5px rgba(0, 0, 0, 0.164);
         background-color: #0b121b;
+    animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal.closing .modal-content {
+    animation: modalFadeOut 0.3s ease forwards;
 }
 
 .modal-header {
@@ -1904,6 +2038,13 @@ iframe {
     height: 500px;
     border: none;
     border-radius: 15px;
+    animation: fadeIn 0.6s ease;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.02) 100%);
+    background-size: 1000px 100%;
+}
+
+.project-preview iframe.loading {
+    animation: shimmer 2s infinite;
 }
 
 /* Specific heights for different iframe types */
@@ -2697,5 +2838,29 @@ iframe {
     .background-text {
         font-size: 1.1em;
         top: 10px;
+    }
+}
+.snow-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
     }
 }

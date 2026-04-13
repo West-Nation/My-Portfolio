@@ -1,0 +1,396 @@
+{
+  "en": {
+    "nav": {
+      "about": "About Me",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "header": {
+      "title": "Chikaife",
+      "subtitle": "Full-Stack Developer"
+    },
+    "about": {
+      "title": "About Me",
+      "intro": "Hello, I'm <strong>Chikaife</strong>, a passionate tech enthusiast, developer, and creative thinker. With a knack for solving complex problems, I specialize in designing and building innovative applications, including social platforms.",
+      "description": "I'm dedicated to crafting user-centric solutions that combine advanced technology with seamless functionality. My journey in tech is driven by a deep interest in learning, a commitment to excellence, and a desire to make a meaningful impact through my projects.",
+      "approach_title": "Approach and Philosophy",
+      "approach_text": "I prioritize user experience, team work and quality, always striving to create solutions that are both efficient and impactful.",
+      "aspirations_title": "Aspirations",
+      "aspirations_text": "I aspire to become a full-stack engineer and am currently learning Python to build a strong backend foundation for developing innovative solutions and staying ahead of the curve in the tech industry.",
+      "personal_title": "Personal Touch",
+      "personal_text": "When I'm not coding, I enjoy exploring the latest tech trends, learning about endangered languages, and brainstorming creative ideas."
+    },
+    "skills": {
+      "title": "Skill Experiences"
+    },
+    "projects": {
+      "title": "Project Dashboard",
+      "all": "All Projects",
+      "web": "Web Development",
+      "mobile": "Mobile Apps",
+      "ai": "AI/ML",
+      "uiux": "UI/UX",
+      "image": "Image",
+      "avatar": "Avatar",
+      "view_details": "View Details",
+      "github": "GitHub",
+      "live_demo": "Live Demo",
+      "try_code": "Try Code",
+      "view_expo": "View Expo",
+      "no_preview": "No preview available",
+      "previous": "Previous",
+      "next": "Next",
+      "featured": "Featured",
+      "loading": "Projects are loading...",
+      "check_back": "Please check back soon to see my latest work.",
+      "descriptions": {
+        "westvox": "A powerful blog and news website offering a mix of local and international news, designed with modern UI and powered by React.",
+        "flowgenuis": "FlowGenuis is a smart business marketing mobile app that helps small businesses boost their visibility using AI tools, social analytics, and automation.",
+        "vita": "VITA helps households plan meals, reduce food waste, and shop smarter. Features include scheduling and meal planning, waste reduction tracking, AI-powered recipe and cooking assistants, and intelligent shopping lists with reminders to use leftovers efficiently.",
+        "richclemon": "A comprehensive language learning platform built with modern web technologies, featuring interactive lessons and progress tracking.",
+        "wy-company": "A redesigned corporate website for an international affairs company, featuring modern design principles and improved user experience.",
+        "avatar-ads": "Avatar News Broadcasting delivers interactive news with AI avatars, while Ads Together integrates personalized advertising seamlessly.",
+        "canva-designs": "A curated image portfolio showcased via an in-app 3D/animated slideshow. Images are manually uploaded; no external embeds.",
+        "waste-free-ux": "The Waste-Free Cooking app empowers users to reduce food waste by tracking expiration dates, providing personalized storage tips, and offering recipe suggestions for leftover ingredients."
+      }
+    },
+    "contact": {
+      "title": "Contact Information",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "download_cv": "Download CV",
+      "work_history": "Work History",
+      "form_title": "Your mail will be Acknowledged",
+      "full_name": "Full Name",
+      "company_name": "Company Name",
+      "job_title": "Job Title",
+      "message": "Message",
+      "send": "Send",
+      "success": "Thank you! Your message has been sent successfully.",
+      "error": "Sorry, there was an error sending your message. Please try again."
+    },
+    "footer": {
+      "partner": "Partner with me for your next Big project!",
+      "copyright": "All Rights Reserved"
+    },
+    "modal": {
+      "close": "Close"
+    }
+  },
+  "es": {
+    "nav": {
+      "about": "Sobre Mí",
+      "projects": "Proyectos",
+      "contact": "Contacto"
+    },
+    "header": {
+      "title": "Chikaife",
+      "subtitle": "Desarrollador Full-Stack"
+    },
+    "about": {
+      "title": "Sobre Mí",
+      "intro": "Hola, soy <strong>Chikaife</strong>, un entusiasta de la tecnología apasionado, desarrollador y pensador creativo. Con una habilidad para resolver problemas complejos, me especializo en diseñar y construir aplicaciones innovadoras, incluyendo plataformas sociales.",
+      "description": "Me dedico a crear soluciones centradas en el usuario que combinan tecnología avanzada con funcionalidad perfecta. Mi viaje en tecnología está impulsado por un profundo interés en aprender, un compromiso con la excelencia y el deseo de tener un impacto significativo a través de mis proyectos.",
+      "approach_title": "Enfoque y Filosofía",
+      "approach_text": "Priorizo la experiencia del usuario, el trabajo en equipo y la calidad, siempre esforzándome por crear soluciones que sean eficientes e impactantes.",
+      "aspirations_title": "Aspiraciones",
+      "aspirations_text": "Aspiro a convertirme en un ingeniero full-stack y actualmente estoy aprendiendo Python para construir una base sólida de backend para desarrollar soluciones innovadoras y mantenerme a la vanguardia en la industria tecnológica.",
+      "personal_title": "Toque Personal",
+      "personal_text": "Cuando no estoy programando, disfruto explorando las últimas tendencias tecnológicas, aprendiendo sobre idiomas en peligro de extinción y haciendo lluvia de ideas creativas."
+    },
+    "skills": {
+      "title": "Experiencias de Habilidades"
+    },
+    "projects": {
+      "title": "Panel de Proyectos",
+      "all": "Todos los Proyectos",
+      "web": "Desarrollo Web",
+      "mobile": "Aplicaciones Móviles",
+      "ai": "IA/ML",
+      "uiux": "UI/UX",
+      "image": "Imagen",
+      "avatar": "Avatar",
+      "view_details": "Ver Detalles",
+      "github": "GitHub",
+      "live_demo": "Demo en Vivo",
+      "try_code": "Probar Código",
+      "view_expo": "Ver Expo",
+      "no_preview": "Vista previa no disponible",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "featured": "Destacado",
+      "loading": "Los proyectos se están cargando...",
+      "check_back": "Por favor, vuelve pronto para ver mi último trabajo.",
+      "descriptions": {
+        "westvox": "Un poderoso blog y sitio web de noticias que ofrece una mezcla de noticias locales e internacionales, diseñado con UI moderna y desarrollado con React.",
+        "flowgenuis": "FlowGenuis es una aplicación móvil inteligente de marketing empresarial que ayuda a las pequeñas empresas a aumentar su visibilidad usando herramientas de AI, análisis sociales y automatización.",
+        "vita": "VITA ayuda a los usuarios a gestionar residuos de manera sostenible ofreciendo consejos, seguimiento de uso y optimización de prácticas de eliminación usando datos en tiempo real y recordatorios.",
+        "richclemon": "Una plataforma integral de aprendizaje de idiomas construida con tecnologías web modernas, con lecciones interactivas y seguimiento de progreso.",
+        "wy-company": "Un sitio web corporativo rediseñado para una empresa de asuntos internacionales, con principios de diseño moderno y experiencia de usuario mejorada.",
+        "avatar-ads": "Avatar News Broadcasting ofrece noticias interactivas con avatares de AI, mientras que Ads Together integra publicidad personalizada de manera fluida.",
+        "canva-designs": "Un portafolio de imágenes cuidadosamente seleccionado, mostrado mediante una presentación 3D/animada dentro de la aplicación. Las imágenes se suben manualmente; sin inserciones externas.",
+        "waste-free-ux": "La aplicación Waste-Free Cooking permite a los usuarios a reducir el desperdicio de alimentos rastreando fechas de vencimiento, proporcionando consejos de almacenamiento personalizados y ofreciendo sugerencias de recetas para ingredientes sobrantes."
+      }
+    },
+    "contact": {
+      "title": "Información de Contacto",
+      "address": "Dirección",
+      "phone": "Teléfono",
+      "email": "Correo Electrónico",
+      "download_cv": "Descargar CV",
+      "work_history": "Historial Laboral",
+      "form_title": "Su correo será reconocido",
+      "full_name": "Nombre Completo",
+      "company_name": "Nombre de la Empresa",
+      "job_title": "Título del Trabajo",
+      "message": "Mensaje",
+      "send": "Enviar",
+      "success": "¡Gracias! Su mensaje ha sido enviado exitosamente.",
+      "error": "Lo siento, hubo un error al enviar su mensaje. Por favor, inténtelo de nuevo."
+    },
+    "footer": {
+      "partner": "¡Asóciate conmigo para tu próximo gran proyecto!",
+      "copyright": "Todos los Derechos Reservados"
+    },
+    "modal": {
+      "close": "Cerrar"
+    }
+  },
+  "ja": {
+    "nav": {
+      "about": "私について",
+      "projects": "プロジェクト",
+      "contact": "お問い合わせ"
+    },
+    "header": {
+      "title": "Chikaife",
+      "subtitle": "フルスタック開発者"
+    },
+    "about": {
+      "title": "私について",
+      "intro": "こんにちは、私は<strong>Chikaife</strong>です。情熱的な技術愛好家、開発者、そして創造的な思考者です。複雑な問題を解決することが得意で、ソーシャルプラットフォームを含む革新的なアプリケーションの設計と構築を専門としています。",
+      "description": "私は、先進技術とシームレスな機能性を組み合わせたユーザー中心のソリューションを作ることに専念しています。技術における私の旅は、学習への深い関心、卓越性への取り組み、そして私のプロジェクトを通じて意味のある影響を与えたいという願いによって推進されています。",
+      "approach_title": "アプローチと哲学",
+      "approach_text": "私はユーザーエクスペリエンス、チームワーク、品質を優先し、常に効率的で影響力のあるソリューションを作ることを目指しています。",
+      "aspirations_title": "願望",
+      "aspirations_text": "私はフルスタックエンジニアになることを目指しており、現在Pythonを学習して革新的なソリューションを開発し、技術業界の最前線に立ち続けるための強固なバックエンド基盤を構築しています。",
+      "personal_title": "個人的なタッチ",
+      "personal_text": "コーディングをしていないとき、私は最新の技術トレンドを探索し、絶滅危惧言語について学び、創造的なアイデアをブレインストーミングすることを楽しんでいます。"
+    },
+    "skills": {
+      "title": "スキル経験"
+    },
+    "projects": {
+      "title": "プロジェクトダッシュボード",
+      "all": "全プロジェクト",
+      "web": "ウェブ開発",
+      "mobile": "モバイルアプリ",
+      "ai": "AI/ML",
+      "uiux": "UI/UX",
+      "image": "画像",
+      "avatar": "アバター",
+      "view_details": "詳細を見る",
+      "github": "GitHub",
+      "live_demo": "ライブデモ",
+      "try_code": "コードを試す",
+      "view_expo": "Expoを見る",
+      "no_preview": "プレビューはありません",
+      "previous": "前へ",
+      "next": "次へ",
+      "featured": "注目",
+      "loading": "プロジェクトを読み込み中...",
+      "check_back": "最新の作品を見るために、また後でお越しください。",
+      "descriptions": {
+        "westvox": "ローカルおよび国際ニュースのミックスを提供する強力なブログおよびニュースウェブサイト、モダンなUIでデザインされ、Reactで駆動されています。",
+        "flowgenuis": "FlowGenuisは、AIツール、ソーシャル分析、自動化を使用して中小企業の可視性を高めるのに役立つスマートビジネスマーケティングモバイルアプリです。",
+        "vita": "VITAは、ユーザーがリアルタイムデータとリマインダーを使用してヒント、使用量の追跡、廃棄物処理法の最適化を提供することにより、持続可能な廃棄物管理を支援します。",
+        "richclemon": "モダンなウェブ技術で構築された包括的な言語学習プラットフォームで、インタラクティブレッスンと進捗追跡機能があります。",
+        "wy-company": "モダンなデザイン原則と改善されたユーザーエクスペリエンスを特従とする国際関係会社のリデザインされた企業ウェブサイト。",
+        "avatar-ads": "Avatar News BroadcastingはAIアバターでインタラクティブなニュースを配信し、Ads Togetherはパーソナライズされた広告をシームレスに統合します。",
+        "canva-designs": "手動アップロードした画像を、アプリ内の3D／アニメーションスライドショーで展示する厳選イメージポートフォリオ。外部埋め込みは使用しません。",
+        "waste-free-ux": "Waste-Free Cookingアプリは、有効期限の追跡、パーソナライズされた保存ヒントの提供、余った材料のレシピ提案を通じて、ユーザーが食品廃棄物を減らす力を与えます。"
+      }
+    },
+    "contact": {
+      "title": "連絡先情報",
+      "address": "住所",
+      "phone": "電話",
+      "email": "メール",
+      "download_cv": "CV をダウンロード",
+      "work_history": "職歴",
+      "form_title": "あなたのメールは確認されます",
+      "full_name": "フルネーム",
+      "company_name": "会社名",
+      "job_title": "職種",
+      "message": "メッセージ",
+      "send": "送信",
+      "success": "ありがとうございます！メッセージが正常に送信されました。",
+      "error": "申し訳ありませんが、メッセージの送信中にエラーが発生しました。もう一度お試しください。"
+    },
+    "footer": {
+      "partner": "次の大きなプロジェクトでパートナーになりましょう！",
+      "copyright": "全著作権所有"
+    },
+    "modal": {
+      "close": "閉じる"
+    }
+  },
+  "zh": {
+    "nav": {
+      "about": "关于我",
+      "projects": "项目",
+      "contact": "联系我"
+    },
+    "header": {
+      "title": "Chikaife",
+      "subtitle": "全栈开发者"
+    },
+    "about": {
+      "title": "关于我",
+      "intro": "您好，我是<strong>Chikaife</strong>，一位充满激情的技术爱好者、开发者和创意思考者。我擅长解决复杂问题，专门设计和构建创新应用程序，包括社交平台。",
+      "description": "我致力于打造以用户为中心的解决方案，将先进技术与无缝功能相结合。我在技术领域的旅程源于对学习的深入兴趣、对卓越的承诺，以及通过我的项目产生有意义影响的愿望。",
+      "approach_title": "方法和理念",
+      "approach_text": "我优先考虑用户体验、团队合作和质量，始终努力创造既高效又有影响力的解决方案。",
+      "aspirations_title": "愿望",
+      "aspirations_text": "我渴望成为一名全栈工程师，目前正在学习Python，为开发创新解决方案和在技术行业保持领先地位建立强大的后端基础。",
+      "personal_title": "个人特色",
+      "personal_text": "当我不编程时，我喜欢探索最新的技术趋势，学习濒危语言，以及进行创意头脑风暴。"
+    },
+    "skills": {
+      "title": "技能经验"
+    },
+    "projects": {
+      "title": "项目仪表板",
+      "all": "所有项目",
+      "web": "网页开发",
+      "mobile": "移动应用",
+      "ai": "人工智能/机器学习",
+      "uiux": "UI/UX",
+      "image": "图片",
+      "avatar": "头像",
+      "view_details": "查看详情",
+      "github": "GitHub",
+      "live_demo": "实时演示",
+      "try_code": "试一试代码",
+      "view_expo": "查看Expo",
+      "no_preview": "无预览可用",
+      "previous": "上一个",
+      "next": "下一个",
+      "featured": "精选",
+      "loading": "项目加载中...",
+      "check_back": "请稍后再来查看我的最新作品。",
+      "descriptions": {
+        "westvox": "一个强大的博客和新闻网站，提供本地和国际新闻的混合，采用现代UI设计，由React驱动。",
+        "flowgenuis": "FlowGenuis是一个智能商业营销移动应用，帮助小企业使用AI工具、社交分析和自动化来提高其可见性。",
+        "vita": "VITA通过提供提示、跟踪使用情况和使用实时数据和提醒优化处置做法，帮助用户可持续地管理废物。",
+        "richclemon": "一个使用现代网络技术构建的综合语言学习平台，具有交互式课程和进度跟踪功能。",
+        "wy-company": "为国际事务公司重新设计的企业网站，具有现代设计原则和改进的用户体验。",
+        "avatar-ads": "Avatar News Broadcasting提供使用AI头像的交互式新闻，而Ads Together无缝集成个性化广告。",
+        "canva-designs": "精心策划的图片作品集，在应用内以3D/动画幻灯片展示。图片需手动上传；不使用外部嵌入。",
+        "waste-free-ux": "Waste-Free Cooking应用通过跟踪过期日期、提供个性化储存提示和为剩余食材提供食谱建议，赋予用户减少食物浪费的能力。"
+      }
+    },
+    "contact": {
+      "title": "联系信息",
+      "address": "地址",
+      "phone": "电话",
+      "email": "邮箱",
+      "download_cv": "下载简历",
+      "work_history": "工作经历",
+      "form_title": "您的邮件将得到确认",
+      "full_name": "全名",
+      "company_name": "公司名称",
+      "job_title": "职位",
+      "message": "消息",
+      "send": "发送",
+      "success": "谢谢！您的消息已成功发送。",
+      "error": "抱歉，发送消息时出现错误。请重试。"
+    },
+    "footer": {
+      "partner": "与我合作您的下一个重大项目！",
+      "copyright": "版权所有"
+    },
+    "modal": {
+      "close": "关闭"
+    }
+  },
+  "fr": {
+    "nav": {
+      "about": "À Propos",
+      "projects": "Projets",
+      "contact": "Contact"
+    },
+    "header": {
+      "title": "Chikaife",
+      "subtitle": "Développeur Full-Stack"
+    },
+    "about": {
+      "title": "À Propos de Moi",
+      "intro": "Bonjour, je suis <strong>Chikaife</strong>, un passionné de technologie, développeur et penseur créatif. Avec un talent pour résoudre des problèmes complexes, je me spécialise dans la conception et la construction d'applications innovantes, y compris des plateformes sociales.",
+      "description": "Je me consacre à créer des solutions centrées sur l'utilisateur qui combinent une technologie avancée avec une fonctionnalité transparente. Mon parcours dans la technologie est motivé par un intérêt profond pour l'apprentissage, un engagement envers l'excellence et le désir d'avoir un impact significatif à travers mes projets.",
+      "approach_title": "Approche et Philosophie",
+      "approach_text": "Je priorise l'expérience utilisateur, le travail d'équipe et la qualité, m'efforçant toujours de créer des solutions à la fois efficaces et impactantes.",
+      "aspirations_title": "Aspirations",
+      "aspirations_text": "J'aspire à devenir un ingénieur full-stack et j'apprends actuellement Python pour construire une base backend solide pour développer des solutions innovantes et rester à la pointe de l'industrie technologique.",
+      "personal_title": "Touche Personnelle",
+      "personal_text": "Quand je ne code pas, j'aime explorer les dernières tendances technologiques, apprendre sur les langues menacées et faire du brainstorming d'idées créatives."
+    },
+    "skills": {
+      "title": "Expériences de Compétences"
+    },
+    "projects": {
+      "title": "Tableau de Bord des Projets",
+      "all": "Tous les Projets",
+      "web": "Développement Web",
+      "mobile": "Applications Mobiles",
+      "ai": "IA/ML",
+      "uiux": "UI/UX",
+      "image": "Image",
+      "avatar": "Avatar",
+      "view_details": "Voir les Détails",
+      "github": "GitHub",
+      "live_demo": "Démo en Direct",
+      "view_expo": "Voir Expo",
+      "no_preview": "Aucun aperçu disponible",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "featured": "En Vedette",
+      "loading": "Chargement des projets...",
+      "check_back": "Veuillez revenir bientôt pour voir mes derniers travaux.",
+      "descriptions": {
+        "westvox": "Un blog puissant et site web d'actualités offrant un mélange de nouvelles locales et internationales, conçu avec une UI moderne et développé avec React.",
+        "flowgenuis": "FlowGenuis est une application mobile inteligente de marketing d'entreprise qui aide les petites entreprises à augmenter leur visibilité en utilisant des outils d'IA, l'analyse sociale et l'automatisation.",
+        "vita": "VITA aide les utilisateurs à gérer les déchets de manière durable en offrant des conseils, le suivi de l'utilisation et l'optimisation des pratiques d'élimination en utilisant des données en temps réel et des rappels.",
+        "richclemon": "Une plateforme d'apprentissage des langues complète construite avec des technologies web modernes, comprenant des leçons interactives et le suivi des progrès.",
+        "wy-company": "Un site web d'entreprise redessiné pour une société d'affaires internationales, avec des principes de design modernes et une expérience utilisateur améliorée.",
+        "avatar-ads": "Avatar News Broadcasting offre des nouvelles interactives avec des avatars IA, tandis qu'Ads Together intègre la publicité personnalisée de manière transparente.",
+        "canva-designs": "Un portfolio d’images soigneusement sélectionnées, présenté via un diaporama 3D/animé intégré à l’application. Les images sont téléversées manuellement ; pas d’intégrations externes.",
+        "waste-free-ux": "L'application Waste-Free Cooking permet aux utilisateurs de réduire le gaspillage alimentaire en suivant les dates d'expiration, en fournissant des conseils de stockage personnalisés et en offrant des suggestions de recettes pour les ingrédients restants."
+      }
+    },
+    "contact": {
+      "title": "Informations de Contact",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "email": "Email",
+      "download_cv": "Télécharger CV",
+      "work_history": "Historique de Travail",
+      "form_title": "Votre mail sera reconnu",
+      "full_name": "Nom Complet",
+      "company_name": "Nom de l'Entreprise",
+      "job_title": "Titre du Poste",
+      "message": "Message",
+      "send": "Envoyer",
+      "success": "Merci ! Votre message a été envoyé avec succès.",
+      "error": "Désolé, il y a eu une erreur lors de l'envoi de votre message. Veuillez réessayer."
+    },
+    "footer": {
+      "partner": "Associez-vous avec moi pour votre prochain grand projet !",
+      "copyright": "Tous Droits Réservés"
+    },
+    "modal": {
+      "close": "Fermer"
+    }
+  }
+}

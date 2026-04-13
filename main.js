@@ -202,7 +202,6 @@ class PortfolioDashboard {
                 const label = link.label || 'Link';
                 const url = link.url;
                 if (url) {
-                    // Open custom links in a new tab universally
                     links.push(`<a href="${url}" target="_blank" rel="noopener noreferrer" class="project-link" onclick="event.stopPropagation()">
                         <i class="fas fa-link"></i> <span>${label}</span>
                     </a>`);
@@ -248,11 +247,11 @@ class PortfolioDashboard {
                 preview.innerHTML = this.createProjectPreview(project);
             }
         }
-        // Theme toggle removed globally; no bindings retained
+        // Theme toggle removed - using single clean view
 
         if (codeSnippets) {
-            const isMobile = project.category === 'Mobile Apps' || !!project.expoUrl;
-            const isWeb = project.category === 'Web Development' || !!project.liveUrl;
+            const isMobile = project.category === 'Mobile Apps' || (!!project.expoUrl && project.category === 'AI/ML');
+            const isWeb = project.category === 'Web Development' || (!!project.liveUrl && project.category === 'AI/ML');
             const hideEditor = (project.category === 'Mobile Apps' || project.category === 'Web Development' || project.category === 'AI/ML');
 
             if (isUx && project.codeSnippets) {
@@ -294,10 +293,9 @@ class PortfolioDashboard {
     }
 
     createProjectPreview(project) {
-        // Color chip: use provided themeColor or fallback
-        const chip = project.themeColor || '';
         const previewSrc = project.liveUrl || project.expoUrl || project.figmaUrl || null;
-        const isMobile = project.category === 'Mobile Apps' || !!project.expoUrl;
+        const isMobile = project.category === 'Mobile Apps' || (!!project.expoUrl && (project.category === 'AI/ML' || project.category === 'Web Development'));
+        const isWeb = project.category === 'Web Development' || (!!project.liveUrl && (project.category === 'AI/ML' || project.category === 'Mobile Apps')) || (!!project.figmaUrl);
         const previewClass = isMobile ? 'mobile' : 'web';
 
         if (!previewSrc) {
@@ -311,153 +309,35 @@ class PortfolioDashboard {
             } else if (project.screenshots && project.screenshots.length > 0) {
                 return `<img src="${project.screenshots[0]}" alt="${project.title} Screenshot" style="width: 100%; border-radius: 15px;">`;
             } else if (project.imageGallery && project.imageGallery.length > 0) {
-                // Render 3D image slideshow for Image projects
                 return this.createImageGallery(project.imageGallery);
             }
             return '<div style="padding: 2rem; text-align: center; color: rgba(255,255,255,0.6);" data-translate="projects.no_preview">No preview available</div>';
         }
 
-        // Render preview container header with color chip (theme toggle removed globally)
+        // Render clean preview container without header
         return `
             <div class="workspace-preview ${previewClass}">
-                <div class="preview-header">
-                    <span class="color-chip" style="background:${chip}"></span>
-                    <span class="color-text">${chip}</span>
-                </div>
                 <div class="preview-body">
-                    <iframe id="modalPreviewFrame" src="${previewSrc}" title="${project.title} Preview" loading="lazy"></iframe>
+                    <iframe src="${previewSrc}" title="${project.title} Preview" loading="lazy" class="loading"></iframe>
                 </div>
             </div>
         `;
     }
 
-    openInPreview(projectId, url) {
-        const project = this.projects ? this.projects.find(p => p.id === projectId) : null;
-
-        // Always open the project modal first so the preview container is visible and populated
-        if (projectId) {
-            this.openProjectModal(projectId);
-        }
-
-        const previewContainer = document.getElementById('modal-preview');
-        if (!previewContainer) return;
-
-        let frame = document.getElementById('modalPreviewFrame');
-        const chip = (project && project.themeColor) ? project.themeColor : '';
-
-        // If the iframe does not exist yet (e.g., project had no liveUrl), create it
-        if (!frame) {
-            const isMobile = project && (project.category === 'Mobile Apps' || !!project.expoUrl);
-            const previewClass = isMobile ? 'mobile' : 'web';
-            previewContainer.innerHTML = `
-                <div class="workspace-preview ${previewClass}">
-                    <div class="preview-header">
-                        <span class="color-chip" style="background:${chip}"></span>
-                        <span class="color-text">${chip}</span>
-                    </div>
-                    <div class="preview-body">
-                        <iframe id="modalPreviewFrame" src="about:blank" title="${project ? project.title : 'Preview'}" loading="lazy"></iframe>
-                    </div>
-                </div>
-            `;
-            frame = document.getElementById('modalPreviewFrame');
-        }
-
-        // Update the iframe source to open inside the modal (no external tab)
-        try {
-            if (frame) {
-                frame.src = url;
-            }
-        } catch (e) {
-            console.warn('Failed to open link in preview:', e);
-        }
-    }
-
-    createImageGallery(images) {
-        // 3D carousel implementation for image galleries (supports images; videos fallback)
-        const hasVideo = images.some(src => src.endsWith('.mp4') || src.endsWith('.webm') || src.endsWith('.ogg'));
-        if (hasVideo) {
-            // Fallback to original simple video-first gallery if videos are present
-            const first = images[0];
-            const isVideo = (src) => src.endsWith('.mp4') || src.endsWith('.webm') || src.endsWith('.ogg');
-            return `
-                <div class="image-gallery">
-                    <div class="gallery-main">
-                        ${isVideo(first) ?
-            `<video controls autoplay muted loop class="gallery-main-image" style="width: 100%; height: 350px; object-fit: cover;">
-                                <source src="${first}" type="video/mp4">
-                                Your browser does not support the video tag.
-                            </video>` :
-            `<img src="${first}" alt="Gallery image" class="gallery-main-image" id="gallery-main-img">`
-        }
-                    </div>
-                    <div class="gallery-thumbnails">
-                        ${images.map((item, index) => {
-                if (isVideo(item)) {
-                    return `<video class="gallery-thumb ${index === 0 ? 'active' : ''}" muted preload="metadata" onclick="this.parentNode.parentNode.querySelector('.gallery-main').innerHTML='<video controls autoplay muted loop class=\\"gallery-main-image\\" style=\\"width: 100%; height: 350px; object-fit: cover;\\"><source src=\\"${item}\\" type=\\"video/mp4\\">Your browser does not support the video tag.</video>'; this.parentNode.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active')); this.classList.add('active');"><source src="${item}" type="video/mp4"></video>`;
-                } else {
-                    return `<img src="${item}" alt="Thumbnail ${index + 1}" class="gallery-thumb ${index === 0 ? 'active' : ''}" onclick="this.parentNode.parentNode.querySelector('.gallery-main').innerHTML='<img src=\\"${item}\\" alt=\\"Gallery image\\" class=\\"gallery-main-image\\">'; this.parentNode.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active')); this.classList.add('active');">`;
-                }
-            }).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        const radius = 300;
-        const angleStep = 360 / images.length;
-        const carouselId = `carousel-${Math.random().toString(36).slice(2)}`;
-        const itemsHtml = images.map((src, i) => {
-            const angle = i * angleStep;
-            return `<div class="carousel-item" style="transform: rotateY(${angle}deg) translateZ(${radius}px)">
-                        <img src="${src}" alt="Image ${i + 1}">
-                    </div>`;
-        }).join('');
-
-        return `
-            <div class="image-carousel-3d" id="${carouselId}">
-                <div class="carousel-ring">
-                    ${itemsHtml}
-                </div>
-                <div class="carousel-controls">
-                    <button class="prev" aria-label="Previous">⮜</button>
-                    <button class="next" aria-label="Next">⮞</button>
-                    <div class="upload-hint" style="margin-top:8px; opacity:0.8; font-size:0.9rem;">
-                        Note: Add images by uploading them manually. External embeds are disabled.
-                    </div>
-                </div>
-            </div>
-            <script>(function(){
-                 const root = document.getElementById('${carouselId}');
-                 if(!root) return;
-                 const ring = root.querySelector('.carousel-ring');
-                 const prev = root.querySelector('.prev');
-                 const next = root.querySelector('.next');
-                 const count = ${images.length};
-                 const step = 360 / count;
-                 let index = 0;
-                 const radius = 300;
-                 const render = () => {
-                     ring.style.transform = 'translateZ(-' + radius + 'px) rotateY(' + (index * -step) + 'deg)';
-                 };
-                 render();
-                 prev.addEventListener('click', () => { index = (index - 1 + count) % count; render(); });
-                 next.addEventListener('click', () => { index = (index + 1) % count; render(); });
-             })();</script>
-         `;
-    }
-
-    // UI/UX specific preview (simple iframe inside a light card) — theme toggle removed
+    // Add UI/UX specific preview (simple iframe inside a light card)
     createUxPreview(project) {
         const initialSrc = 'about:blank';
         return `
             <div class="project-box">
+                <div class="preview-actions">
+                    <button id="uxThemeToggle" class="project-link"><i class="fas fa-adjust"></i> <span>Theme</span></button>
+                </div>
                 <iframe id="projectFrame" src="${initialSrc}" title="${project.title} Live Preview"></iframe>
             </div>
         `;
     }
 
-    // UI/UX specific editor (textarea panes with tabs, Run & Copy)
+    // Add UI/UX specific editor (textarea panes with tabs, Run & Copy)
     createUxEditor(snippets) {
         // Normalize codeSnippets to support both array format [{title, language, code}, ...]
         // and object format { html, css, js }
@@ -518,12 +398,14 @@ class PortfolioDashboard {
         });
 
         // Helper to render current editor code to preview
+        const uxThemeToggle = document.getElementById('uxThemeToggle');
+        let uxDark = false;
         const renderEditorToPreview = () => {
             if (!projectFrame) return;
             const htmlVal = editor.querySelector('#htmlCode')?.value || '';
             const cssVal = editor.querySelector('#cssCode')?.value || '';
             const jsVal = editor.querySelector('#jsCode')?.value || '';
-            const themeCss = ':root{--bg:#e8e8e8;--text:#111;} *,*::before,*::after{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);} ';
+            const themeCss = uxDark ? ':root{--bg:#1b1b1b;--text:#eee;} *,*::before,*::after{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);} ' : ':root{--bg:#e8e8e8;--text:#111;} *,*::before,*::after{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--text);} ';
             const combined = `\n<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <style>${themeCss}${cssVal}</style>\n  </head>\n  <body>\n    ${htmlVal}\n    <script>${jsVal}<\\/script>\n  </body>\n</html>`;
             try {
                 projectFrame.srcdoc = combined;
@@ -534,10 +416,10 @@ class PortfolioDashboard {
                         doc.body ? doc.body.scrollHeight : 0,
                         doc.documentElement ? doc.documentElement.scrollHeight : 0
                     );
-                    const newHeight = contentHeight > 0 ? Math.min(contentHeight, 1200) : 500;
+                    const newHeight = Math.max(500, Math.min(contentHeight, 1200));
                     projectFrame.style.height = newHeight + 'px';
                     const box = document.querySelector('.project-box');
-                    if (box) { box.style.minHeight = '0px'; box.style.height = newHeight + 'px'; }
+                    if (box) box.style.height = newHeight + 'px';
                     const editorEl = document.querySelector('.ux-editor');
                     if (editorEl) editorEl.style.height = newHeight + 'px';
                 };
@@ -545,6 +427,14 @@ class PortfolioDashboard {
                 setTimeout(syncHeights, 60);
             } catch (e) { console.warn('Render failed', e); }
         };
+        if (uxThemeToggle) {
+            uxThemeToggle.addEventListener('click', () => {
+                uxDark = !uxDark;
+                const box = document.querySelector('.project-box');
+                if (box) box.classList.toggle('dark', uxDark);
+                renderEditorToPreview();
+            });
+        }
 
         // Run: combine HTML/CSS/JS and render in iframe via srcdoc
         if (runBtn && projectFrame) {
@@ -722,7 +612,13 @@ class PortfolioDashboard {
     closeModal() {
         const modals = document.querySelectorAll('.modal');
         modals.forEach(modal => {
-            modal.style.display = 'none';
+            if (modal.style.display !== 'none') {
+                modal.classList.add('closing');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                    modal.classList.remove('closing');
+                }, 300);
+            }
         });
         document.body.style.overflow = 'auto';
     }
@@ -755,12 +651,12 @@ class PortfolioDashboard {
         const cards = document.querySelectorAll('.project-card');
         cards.forEach((card, index) => {
             card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
+            card.style.transform = 'scale(0.9) translateY(40px)';
 
             setTimeout(() => {
-                card.style.transition = 'all 0.6s ease';
+                card.style.transition = 'all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)';
                 card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
+                card.style.transform = 'scale(1) translateY(0)';
             }, index * 100);
         });
     }
@@ -1095,7 +991,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile language selector uses the same translation system
     const mobileLangSelect = document.getElementById('mobileLangSelect');
     if (mobileLangSelect) {
-        mobileLangSelect.addEventListener('change', function() {
+        mobileLangSelect.addEventListener('change', function () {
             if (window.translationSystem) {
                 window.translationSystem.changeLanguage(this.value);
             }
@@ -1182,6 +1078,30 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Removed duplicate legacy language functions to avoid conflicts.
-// The primary toggleLanguageDropdown and changeLanguage implementations above
-// use classList toggling and the TranslationSystem, matching CSS `.language-dropdown.show`.
+// Create snowflakes
+const snowBackground = document.getElementById('snowBackground');
+const snowflakeCount = 150; // Adjust for more or less snow
+
+for (let i = 0; i < snowflakeCount; i++) {
+    const snowflake = document.createElement('div');
+    snowflake.classList.add('snowflake');
+
+    // Random properties for each snowflake
+    const size = 2 + Math.random() * 6; // Size between 2px and 8px
+    const left = Math.random() * 100; // Random horizontal position
+    const duration = 5 + Math.random() * 10; // Fall duration between 5-15 seconds
+    const delay = Math.random() * 5; // Random start delay
+    const opacity = 0.4 + Math.random() * 0.6; // Opacity between 0.4 and 1.0
+
+    // Apply styles
+    snowflake.style.width = `${size}px`;
+    snowflake.style.height = `${size}px`;
+    snowflake.style.left = `${left}vw`;
+    snowflake.style.animationDuration = `${duration}s`;
+    snowflake.style.animationDelay = `${delay}s`;
+    snowflake.style.opacity = opacity;
+
+    // Add to background
+    snowBackground.appendChild(snowflake);
+}
+
